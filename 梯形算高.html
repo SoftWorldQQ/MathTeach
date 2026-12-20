@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>梯形求高大冒險｜國小數學互動教學</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FFF9DB 0%, #E3FAFC 100%);
+      --card-bg: #FFFFFF;
+      --primary: #FF922B;
+      --primary-dark: #E8590C;
+      --secondary: #339AF0;
+      --secondary-dark: #1C7ED6;
+      --success: #40C057;
+      --success-bg: #EBFBEE;
+      --error: #FA5252;
+      --error-bg: #FFF5F5;
+      --warning: #FAB005;
+      --text-main: #2B2D42;
+      --text-sub: #5C677D;
+      --border-soft: #E9ECEF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(43, 45, 66, 0.1);
+      border: 4px solid #FFE066;
+      padding: 20px 24px 28px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 3px dashed #FFE066;
+      margin-bottom: 18px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: #D9480F;
+      letter-spacing: 0.5px;
+    }
+
+    .q-badge {
+      background: #FFF3BF;
+      color: #D9480F;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #FCC419;
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: #F8F9FA;
+      border: 2px solid #DEE2E6;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sound-btn {
+      background: #E7F5FF;
+      border: 2px solid #74C0FC;
+      color: #1864AB;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Problem Statement */
+    .problem-box {
+      background: #FFF9DB;
+      border: 3px solid #FFD43B;
+      border-radius: 20px;
+      padding: 16px 20px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .highlight-num {
+      color: #D9480F;
+      font-size: 1.5rem;
+      font-weight: 900;
+      padding: 0 4px;
+    }
+
+    /* Visual Area */
+    .visual-card {
+      background: #F8F9FA;
+      border: 3px solid #E9ECEF;
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      max-width: 560px;
+      overflow: visible;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .visual-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .toggle-merge-btn {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 4px solid var(--secondary-dark);
+      border-radius: 16px;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-merge-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .toggle-merge-btn.active {
+      background: #7950F2;
+      border-bottom-color: #5F3DC4;
+    }
+
+    /* SVG Highlight Animations */
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 1;
+        stroke-width: 6;
+      }
+      50% {
+        opacity: 0.45;
+        stroke-width: 10;
+      }
+    }
+
+    @keyframes pulseFill {
+      0%, 100% {
+        fill: #FFE066;
+      }
+      50% {
+        fill: #FFA8A8;
+      }
+    }
+
+    .hl-stroke {
+      stroke: #FA5252 !important;
+      animation: pulseGlow 0.9s infinite ease-in-out;
+    }
+
+    .hl-text {
+      fill: #E03131 !important;
+      font-size: 24px !important;
+      font-weight: 900 !important;
+    }
+
+    .hl-area-shape {
+      animation: pulseFill 0.9s infinite ease-in-out;
+    }
+
+    /* Steps Section */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 3px solid #DEE2E6;
+      background: #FFFFFF;
+      transition: all 0.25s ease;
+    }
+
+    .step-card.active {
+      border-color: var(--secondary);
+      background: #F4FAFF;
+      box-shadow: 0 6px 16px rgba(51, 154, 240, 0.12);
+    }
+
+    .step-card.done {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .step-card.locked {
+      opacity: 0.55;
+      background: #F8F9FA;
+      pointer-events: none;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .step-card.done .step-num {
+      background: var(--success);
+    }
+
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .equation-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .ans-input {
+      width: 110px;
+      height: 52px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-align: center;
+      border: 3px solid #ADB5BD;
+      border-radius: 14px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ans-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(51, 154, 240, 0.2);
+    }
+
+    .ans-input:disabled {
+      background: #EBFBEE;
+      border-color: var(--success);
+      color: #2B8A3E;
+    }
+
+    .check-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 4px solid var(--primary-dark);
+      border-radius: 14px;
+      height: 52px;
+      padding: 0 22px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .check-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .step-card.done .check-btn {
+      display: none;
+    }
+
+    .status-tag {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #2B8A3E;
+      display: none;
+    }
+
+    .step-card.done .status-tag {
+      display: inline-block;
+    }
+
+    /* Hint Banner */
+    .hint-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hint-box.error {
+      display: flex;
+      background: var(--error-bg);
+      border: 3px solid #FFA8A8;
+      color: #C92A2A;
+    }
+
+    .hint-box.success {
+      display: flex;
+      background: var(--success-bg);
+      border: 3px solid #8CE99A;
+      color: #2B8A3E;
+    }
+
+    /* Next Question Button */
+    .next-area {
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .next-area.show {
+      display: block;
+    }
+
+    .next-btn {
+      background: var(--success);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 5px solid #2F9E44;
+      border-radius: 20px;
+      padding: 14px 34px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(64, 192, 87, 0.3);
+      transition: transform 0.1s;
+    }
+
+    .next-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Trophy Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 45, 66, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border: 5px solid #FCC419;
+      border-radius: 30px;
+      padding: 30px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .trophy-icon {
+      font-size: 5rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      color: #D9480F;
+    }
+
+    .modal-card p {
+      margin: 0 0 22px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 16px;
+        border-radius: 20px;
+      }
+      .title-group h1 {
+        font-size: 1.3rem;
+      }
+      .problem-box {
+        font-size: 1.15rem;
+      }
+      .equation-row {
+        font-size: 1.15rem;
+      }
+      .ans-input {
+        width: 92px;
+        height: 46px;
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="title-group">
+      <h1>📐 梯形求高大冒險</h1>
+      <span class="q-badge" id="qBadge">第 1 題（課本原題）</span>
+    </div>
+    <div class="stats-group">
+      <div class="stat-pill" title="累積星星">⭐ <span id="starCount">0</span></div>
+      <div class="stat-pill" title="連續答對題數">🔥 連對 <span id="streakCount">0</span>/5</div>
+      <button class="sound-btn" id="soundToggle" type="button">🔊 音效開</button>
+    </div>
+  </div>
+
+  <!-- Problem Text -->
+  <div class="problem-box" id="problemText">
+    右圖梯形的面積是 <span class="highlight-num" id="txtArea">140</span> 平方公分，它的高是多少公分？
+  </div>
+
+  <!-- Interactive Diagram -->
+  <div class="visual-card">
+    <div class="svg-wrapper">
+      <svg id="trapezoidSvg" viewBox="0 0 560 230" aria-label="梯形圖示">
+        <!-- Main Trapezoid -->
+        <polygon id="mainTrap" points="160,55 360,55 360,175 100,175" fill="#FFF3BF" stroke="#F08C00" stroke-width="4" stroke-linejoin="round" />
+
+        <!-- Second Inverted Trapezoid (Hidden until toggled) -->
+        <g id="mergedGroup" style="display: none; opacity: 0.92;">
+          <polygon id="cloneTrap" points="360,55 560,55 500,175 360,175" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="4" stroke-dasharray="7,5" stroke-linejoin="round" />
+          <text id="cloneBottomLabel" x="460" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">下底 15</text>
+          <text id="cloneTopLabel" x="430" y="205" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">上底 20</text>
+          <text id="cloneAreaLabel" x="445" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">一樣大</text>
+        </g>
+
+        <!-- Highlightable Top Base Line -->
+        <line id="topLine" x1="160" y1="55" x2="360" y2="55" stroke="#F08C00" stroke-width="4" stroke-linecap="round" />
+        <text id="topLabel" x="260" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">上底：20 公分</text>
+
+        <!-- Highlightable Bottom Base Line -->
+        <line id="bottomLine" x1="100" y1="175" x2="360" y2="175" stroke="#F08C00" stroke-width="4" stroke-linecap="round" />
+        <text id="bottomLabel" x="230" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">下底：15 公分</text>
+
+        <!-- Height Line & Right Angle Marker -->
+        <line id="heightLine" x1="360" y1="55" x2="360" y2="175" stroke="#E03131" stroke-width="4" stroke-dasharray="6,4" />
+        <polyline points="346,175 346,161 360,161" fill="none" stroke="#E03131" stroke-width="2.5" />
+        <text id="heightLabel" x="374" y="122" text-anchor="start" font-size="20" font-weight="900" fill="#E03131">高 = ? 公分</text>
+
+        <!-- Area Label inside Trapezoid -->
+        <text id="areaLabel" x="245" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#D9480F">面積 140</text>
+      </svg>
+    </div>
+
+    <div class="visual-controls">
+      <button type="button" class="toggle-merge-btn" id="mergeBtn">✨ 複製一個梯形拼成平行四邊形看看！</button>
+    </div>
+  </div>
+
+  <!-- 3-Step Guided Fill-in-the-blank -->
+  <div class="steps-container">
+    <!-- Step 1 -->
+    <div class="step-card active" id="step1Card">
+      <div class="step-header">
+        <span class="step-num">步驟 1</span>
+        <span class="step-title">先算兩個一樣大的梯形（平行四邊形）總面積：面積 × 2</span>
+      </div>
+      <div class="equation-row">
+        <span id="s1AreaText">140</span>
+        <span>× 2 ＝</span>
+        <input type="number" inputmode="numeric" class="ans-input" id="input1" placeholder="?" />
+        <span>平方公分</span>
+        <button type="button" class="check-btn" id="btn1">檢查答案</button>
+        <span class="status-tag">✅ 答對了！</span>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card locked" id="step2Card">
+      <div class="step-header">
+        <span class="step-num">步驟 2</span>
+        <span class="step-title">再算拼成平行四邊形的底邊總長：上底 ＋ 下底</span>
+      </div>
+      <div class="equation-row">
+        <span id="s2TopText">20</span>
+        <span>＋</span>
+        <span id="s2BottomText">15</span>
+        <span>＝</span>
+        <input type="number" inputmode="numeric" class="ans-input" id="input2" placeholder="?" />
+        <span>公分</span>
+        <button type="button" class="check-btn" id="btn2">檢查答案</button>
+        <span class="status-tag">✅ 答對了！</span>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card locked" id="step3Card">
+      <div class="step-header">
+        <span class="step-num">步驟 3</span>
+        <span class="step-title">最後用「總面積 ÷ 底邊總長」算出高是多少：</span>
+      </div>
+      <div class="equation-row">
+        <span id="s3TotalAreaText">280</span>
+        <span>÷</span>
+        <span id="s3TotalBaseText">35</span>
+        <span>＝</span>
+        <input type="number" inputmode="numeric" class="ans-input" id="input3" placeholder="?" />
+        <span>公分</span>
+        <button type="button" class="check-btn" id="btn3">檢查答案</button>
+        <span class="status-tag">✅ 太棒了！</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback / Hint Box -->
+  <div class="hint-box" id="hintBox"></div>
+
+  <!-- Next Question Action -->
+  <div class="next-area" id="nextArea">
+    <button type="button" class="next-btn" id="nextBtn">🎉 挑戰下一題（20以內數字變化題） ➔</button>
+  </div>
+</div>
+
+<!-- 5-Streak Trophy Modal -->
+<div class="modal-overlay" id="trophyModal">
+  <div class="modal-card">
+    <span class="trophy-icon">🏆</span>
+    <h2>恭喜獲得數學小博士獎盃！</h2>
+    <p>你已經連續答對 5 題梯形求高挑戰了！<br>完全掌握「面積 × 2 ÷ (上底＋下底)」的秘訣囉！</p>
+    <button type="button" class="next-btn" id="closeModalBtn">繼續闖關集星星 ⭐</button>
+  </div>
+</div>
+
+<script>
+  // State
+  let questionIndex = 1;
+  let stars = 0;
+  let streak = 0;
+  let soundEnabled = true;
+  let isMerged = false;
+
+  // Current problem values (Question 1 is fixed to the textbook image problem)
+  let currentProblem = {
+    top: 20,
+    bottom: 15,
+    height: 8,
+    area: 140
+  };
+
+  // Web Audio API Sound Effects (No external audio files required)
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function playTone(freqs, durations, type = "sine") {
+    if (!soundEnabled) return;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    let now = audioCtx.currentTime;
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durations[idx]);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + durations[idx]);
+      now += durations[idx] * 0.85;
+    });
+  }
+
+  function playStepSuccess() {
+    playTone([523.25, 659.25], [0.12, 0.2], "triangle");
+  }
+
+  function playCheer() {
+    playTone([523.25, 659.25, 783.99, 1046.5], [0.11, 0.11, 0.11, 0.35], "triangle");
+  }
+
+  function playWrong() {
+    playTone([260, 210], [0.16, 0.24], "sawtooth");
+  }
+
+  // DOM Elements
+  const qBadge = document.getElementById("qBadge");
+  const starCount = document.getElementById("starCount");
+  const streakCount = document.getElementById("streakCount");
+  const soundToggle = document.getElementById("soundToggle");
+
+  const txtArea = document.getElementById("txtArea");
+  const topLabel = document.getElementById("topLabel");
+  const bottomLabel = document.getElementById("bottomLabel");
+  const heightLabel = document.getElementById("heightLabel");
+  const areaLabel = document.getElementById("areaLabel");
+  const cloneBottomLabel = document.getElementById("cloneBottomLabel");
+  const cloneTopLabel = document.getElementById("cloneTopLabel");
+
+  const mainTrap = document.getElementById("mainTrap");
+  const topLine = document.getElementById("topLine");
+  const bottomLine = document.getElementById("bottomLine");
+  const heightLine = document.getElementById("heightLine");
+  const mergedGroup = document.getElementById("mergedGroup");
+  const mergeBtn = document.getElementById("mergeBtn");
+
+  const step1Card = document.getElementById("step1Card");
+  const step2Card = document.getElementById("step2Card");
+  const step3Card = document.getElementById("step3Card");
+
+  const s1AreaText = document.getElementById("s1AreaText");
+  const s2TopText = document.getElementById("s2TopText");
+  const s2BottomText = document.getElementById("s2BottomText");
+  const s3TotalAreaText = document.getElementById("s3TotalAreaText");
+  const s3TotalBaseText = document.getElementById("s3TotalBaseText");
+
+  const input1 = document.getElementById("input1");
+  const input2 = document.getElementById("input2");
+  const input3 = document.getElementById("input3");
+
+  const btn1 = document.getElementById("btn1");
+  const btn2 = document.getElementById("btn2");
+  const btn3 = document.getElementById("btn3");
+
+  const hintBox = document.getElementById("hintBox");
+  const nextArea = document.getElementById("nextArea");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const trophyModal = document.getElementById("trophyModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  // Clear SVG Highlights
+  function clearHighlights() {
+    mainTrap.classList.remove("hl-area-shape");
+    areaLabel.classList.remove("hl-text");
+    topLine.classList.remove("hl-stroke");
+    topLabel.classList.remove("hl-text");
+    bottomLine.classList.remove("hl-stroke");
+    bottomLabel.classList.remove("hl-text");
+    heightLine.classList.remove("hl-stroke");
+    heightLabel.classList.remove("hl-text");
+  }
+
+  function showHint(type, message) {
+    hintBox.className = "hint-box " + type;
+    hintBox.innerHTML = message;
+  }
+
+  function hideHint() {
+    hintBox.className = "hint-box";
+    hintBox.innerHTML = "";
+  }
+
+  // Generate random problem within 20 (integer top, bottom, height <= 20, exact integer area)
+  function generateRandomProblem() {
+    let top, bottom, height, area;
+    do {
+      top = Math.floor(Math.random() * 14) + 3;       // 3 ~ 16
+      bottom = top + Math.floor(Math.random() * (20 - top)) + 1; // top+1 ~ 20
+      height = Math.floor(Math.random() * 17) + 4;    // 4 ~ 20
+      area = ((top + bottom) * height) / 2;
+    } while (!Number.isInteger(area) || (top === 20 && bottom === 15 && height === 8));
+
+    return { top, bottom, height, area };
+  }
+
+  function renderProblem() {
+    clearHighlights();
+    hideHint();
+    nextArea.classList.remove("show");
+
+    const { top, bottom, height, area } = currentProblem;
+    const totalArea = area * 2;
+    const totalBase = top + bottom;
+
+    qBadge.textContent = questionIndex === 1
+      ? "第 1 題（課本原題）"
+      : `第 ${questionIndex} 題（20以內挑戰）`;
+
+    txtArea.textContent = area;
+    topLabel.textContent = `上底：${top} 公分`;
+    bottomLabel.textContent = `下底：${bottom} 公分`;
+    heightLabel.textContent = `高 = ? 公分`;
+    areaLabel.textContent = `面積 ${area}`;
+    cloneBottomLabel.textContent = `下底 ${bottom}`;
+    cloneTopLabel.textContent = `上底 ${top}`;
+
+    // Step numbers
+    s1AreaText.textContent = area;
+    s2TopText.textContent = top;
+    s2BottomText.textContent = bottom;
+    s3TotalAreaText.textContent = totalArea;
+    s3TotalBaseText.textContent = totalBase;
+
+    // Reset Step Cards & Inputs
+    [step1Card, step2Card, step3Card].forEach((card) => {
+      card.classList.remove("active", "done", "locked");
+    });
+    step1Card.classList.add("active");
+    step2Card.classList.add("locked");
+    step3Card.classList.add("locked");
+
+    [input1, input2, input3].forEach((inp) => {
+      inp.value = "";
+      inp.disabled = false;
+    });
+
+    input1.focus();
+  }
+
+  // Step 1 Check: area * 2
+  function checkStep1() {
+    clearHighlights();
+    const val = Number(input1.value.trim());
+    const expected = currentProblem.area * 2;
+
+    if (!input1.value.trim() || isNaN(val)) {
+      showHint("error", "💡 請先輸入數字再按檢查喔！");
+      input1.focus();
+      return;
+    }
+
+    if (val === expected) {
+      playStepSuccess();
+      hideHint();
+      input1.disabled = true;
+      step1Card.classList.remove("active");
+      step1Card.classList.add("done");
+      step2Card.classList.remove("locked");
+      step2Card.classList.add("active");
+      input2.focus();
+    } else {
+      playWrong();
+      streak = 0;
+      streakCount.textContent = streak;
+      mainTrap.classList.add("hl-area-shape");
+      areaLabel.classList.add("hl-text");
+      showHint(
+        "error",
+        `🔍 差一點點！請看圖上閃爍的<strong>梯形面積（${currentProblem.area}）</strong>，兩個一樣大的梯形拼起來，面積要變成 2 倍：<strong>${currentProblem.area} × 2</strong> 是多少呢？`
+      );
+      input1.select();
+    }
+  }
+
+  // Step 2 Check: top + bottom
+  function checkStep2() {
+    clearHighlights();
+    const val = Number(input2.value.trim());
+    const expected = currentProblem.top + currentProblem.bottom;
+
+    if (!input2.value.trim() || isNaN(val)) {
+      showHint("error", "💡 請先輸入上底加下底的數字喔！");
+      input2.focus();
+      return;
+    }
+
+    if (val === expected) {
+      playStepSuccess();
+      hideHint();
+      input2.disabled = true;
+      step2Card.classList.remove("active");
+      step2Card.classList.add("done");
+      step3Card.classList.remove("locked");
+      step3Card.classList.add("active");
+      input3.focus();
+    } else {
+      playWrong();
+      streak = 0;
+      streakCount.textContent = streak;
+      topLine.classList.add("hl-stroke");
+      topLabel.classList.add("hl-text");
+      bottomLine.classList.add("hl-stroke");
+      bottomLabel.classList.add("hl-text");
+      showHint(
+        "error",
+        `🔍 再看一次圖上閃爍的兩條平行邊！<strong>上底（${currentProblem.top} 公分）</strong>加上<strong>下底（${currentProblem.bottom} 公分）</strong>，合起來是多少公分呢？`
+      );
+      input2.select();
+    }
+  }
+
+  // Step 3 Check: height
+  function checkStep3() {
+    clearHighlights();
+    const val = Number(input3.value.trim());
+    const expected = currentProblem.height;
+    const totalArea = currentProblem.area * 2;
+    const totalBase = currentProblem.top + currentProblem.bottom;
+
+    if (!input3.value.trim() || isNaN(val)) {
+      showHint("error", "💡 請先輸入算出來的高喔！");
+      input3.focus();
+      return;
+    }
+
+    if (val === expected) {
+      playCheer();
+      input3.disabled = true;
+      step3Card.classList.remove("active");
+      step3Card.classList.add("done");
+      heightLabel.textContent = `高 = ${expected} 公分`;
+
+      stars += 1;
+      streak += 1;
+      starCount.textContent = stars;
+      streakCount.textContent = streak;
+
+      showHint(
+        "success",
+        `🌟 完全正確！這題的高就是 <strong>${expected} 公分</strong>，你獲得一顆星星 ⭐！`
+      );
+      nextArea.classList.add("show");
+
+      if (streak > 0 && streak % 5 === 0) {
+        setTimeout(() => {
+          trophyModal.classList.add("show");
+        }, 450);
+      }
+    } else {
+      playWrong();
+      streak = 0;
+      streakCount.textContent = streak;
+      heightLine.classList.add("hl-stroke");
+      heightLabel.classList.add("hl-text");
+      showHint(
+        "error",
+        `🔍 提示：平行四邊形的「面積 ÷ 底 ＝ 高」，請用步驟 1 算出的 <strong>${totalArea}</strong> 除以步驟 2 算出的 <strong>${totalBase}</strong>，看看紅色虛線的高是多少！`
+      );
+      input3.select();
+    }
+  }
+
+  // Event Listeners
+  btn1.addEventListener("click", checkStep1);
+  btn2.addEventListener("click", checkStep2);
+  btn3.addEventListener("click", checkStep3);
+
+  input1.addEventListener("keydown", (e) => { if (e.key === "Enter") checkStep1(); });
+  input2.addEventListener("keydown", (e) => { if (e.key === "Enter") checkStep2(); });
+  input3.addEventListener("keydown", (e) => { if (e.key === "Enter") checkStep3(); });
+
+  mergeBtn.addEventListener("click", () => {
+    isMerged = !isMerged;
+    if (isMerged) {
+      mergedGroup.style.display = "block";
+      mergeBtn.classList.add("active");
+      mergeBtn.textContent = "🔙 收回第二個梯形";
+    } else {
+      mergedGroup.style.display = "none";
+      mergeBtn.classList.remove("active");
+      mergeBtn.textContent = "✨ 複製一個梯形拼成平行四邊形看看！";
+    }
+  });
+
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
+  });
+
+  nextBtn.addEventListener("click", () => {
+    questionIndex += 1;
+    currentProblem = generateRandomProblem();
+    renderProblem();
+  });
+
+  closeModalBtn.addEventListener("click", () => {
+    trophyModal.classList.remove("show");
+  });
+
+  // Initialize Question 1
+  renderProblem();
+</script>
+</body>
+</html>
