@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>國小五年級數學｜第 9 單元：面積 互動闖關平台</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FFF9DB 0%, #E3FAFC 100%);
+      --card-bg: #FFFFFF;
+      --primary: #FF922B;
+      --primary-dark: #E8590C;
+      --secondary: #339AF0;
+      --secondary-dark: #1C7ED6;
+      --purple: #7950F2;
+      --purple-dark: #5F3DC4;
+      --teal: #12B886;
+      --teal-dark: #099268;
+      --success: #40C057;
+      --success-bg: #EBFBEE;
+      --error: #FA5252;
+      --error-bg: #FFF5F5;
+      --text-main: #2B2D42;
+      --text-sub: #5C677D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 880px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(43, 45, 66, 0.1);
+      border: 4px solid #FFE066;
+      padding: 20px 24px 28px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 3px dashed #FFE066;
+      margin-bottom: 18px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #D9480F;
+    }
+
+    .home-btn {
+      background: #FFF3BF;
+      border: 2px solid #FCC419;
+      color: #D9480F;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .home-btn.show {
+      display: inline-flex;
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: #F8F9FA;
+      border: 2px solid #DEE2E6;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sound-btn {
+      background: #E7F5FF;
+      border: 2px solid #74C0FC;
+      color: #1864AB;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Home Menu View */
+    .menu-intro {
+      background: #FFF9DB;
+      border: 2px solid #FFD43B;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #5C4700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: #FFFFFF;
+      border: 3px solid #E9ECEF;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--secondary);
+      box-shadow: 0 8px 20px rgba(51, 154, 240, 0.15);
+    }
+
+    .topic-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .tag-blue { background: var(--secondary); }
+    .tag-teal { background: var(--teal); }
+    .tag-orange { background: var(--primary); }
+    .tag-purple { background: var(--purple); }
+    .tag-red { background: #F03E3E; }
+
+    .topic-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .topic-card p {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .topic-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px dashed #F1F3F5;
+      padding-top: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .cleared-badge {
+      color: var(--success);
+    }
+
+    .start-label {
+      color: var(--secondary-dark);
+    }
+
+    /* Practice View */
+    .practice-view {
+      display: none;
+    }
+
+    .practice-view.active {
+      display: block;
+    }
+
+    .topic-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .topic-banner h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #1864AB;
+    }
+
+    .q-counter {
+      background: #E7F5FF;
+      color: #1864AB;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .problem-box {
+      background: #FFF9DB;
+      border: 3px solid #FFD43B;
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .highlight-num {
+      color: #D9480F;
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 0 3px;
+    }
+
+    /* Visual SVG Container */
+    .visual-card {
+      background: #F8F9FA;
+      border: 3px solid #E9ECEF;
+      border-radius: 22px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .visual-controls {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .demo-btn {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 4px solid var(--secondary-dark);
+      border-radius: 14px;
+      padding: 8px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .demo-btn.active {
+      background: var(--purple);
+      border-bottom-color: var(--purple-dark);
+    }
+
+    /* SVG Highlight Animations */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; stroke-width: 6; }
+      50% { opacity: 0.4; stroke-width: 10; }
+    }
+
+    @keyframes pulseFill {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .hl-stroke {
+      stroke: #FA5252 !important;
+      animation: pulseGlow 0.9s infinite ease-in-out;
+    }
+
+    .hl-text {
+      fill: #E03131 !important;
+      font-weight: 900 !important;
+    }
+
+    .hl-shape {
+      animation: pulseFill 0.9s infinite ease-in-out;
+    }
+
+    /* Steps Section */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      border-radius: 18px;
+      padding: 14px 18px;
+      border: 3px solid #DEE2E6;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .step-card.active {
+      border-color: var(--secondary);
+      background: #F4FAFF;
+      box-shadow: 0 6px 16px rgba(51, 154, 240, 0.12);
+    }
+
+    .step-card.done {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .step-card.locked {
+      opacity: 0.52;
+      background: #F8F9FA;
+      pointer-events: none;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .step-card.done .step-num {
+      background: var(--success);
+    }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .equation-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .ans-input {
+      width: 108px;
+      height: 50px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-align: center;
+      border: 3px solid #ADB5BD;
+      border-radius: 14px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .ans-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(51, 154, 240, 0.2);
+    }
+
+    .ans-input:disabled {
+      background: #EBFBEE;
+      border-color: var(--success);
+      color: #2B8A3E;
+    }
+
+    .check-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 4px solid var(--primary-dark);
+      border-radius: 14px;
+      height: 50px;
+      padding: 0 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .check-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .step-card.done .check-btn {
+      display: none;
+    }
+
+    .status-tag {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #2B8A3E;
+      display: none;
+    }
+
+    .step-card.done .status-tag {
+      display: inline-block;
+    }
+
+    /* Hint Banner */
+    .hint-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .hint-box.error {
+      display: block;
+      background: var(--error-bg);
+      border: 3px solid #FFA8A8;
+      color: #C92A2A;
+    }
+
+    .hint-box.success {
+      display: block;
+      background: var(--success-bg);
+      border: 3px solid #8CE99A;
+      color: #2B8A3E;
+    }
+
+    /* Next Area */
+    .next-area {
+      margin-top: 18px;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .next-area.show {
+      display: flex;
+    }
+
+    .next-btn {
+      background: var(--success);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 5px solid #2F9E44;
+      border-radius: 18px;
+      padding: 12px 26px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .back-menu-btn {
+      background: #F1F3F5;
+      color: #495057;
+      border: none;
+      border-bottom: 4px solid #CED4DA;
+      border-radius: 18px;
+      padding: 12px 22px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Trophy Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 45, 66, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border: 5px solid #FCC419;
+      border-radius: 28px;
+      padding: 28px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .trophy-icon {
+      font-size: 4.8rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      color: #D9480F;
+    }
+
+    .modal-card p {
+      margin: 0 0 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .app-container { padding: 14px; border-radius: 20px; }
+      .title-group h1 { font-size: 1.25rem; }
+      .problem-box { font-size: 1.12rem; }
+      .equation-row { font-size: 1.12rem; }
+      .ans-input { width: 90px; height: 46px; font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="title-group">
+      <h1>📐 五上第 9 單元：面積闖關樂園</h1>
+      <button type="button" class="home-btn" id="homeBtn">🏠 回單元選單</button>
+    </div>
+    <div class="stats-group">
+      <div class="stat-pill" title="總星星數">⭐ <span id="starCount">0</span></div>
+      <div class="stat-pill" title="連續答對">🔥 連對 <span id="streakCount">0</span>/5</div>
+      <button type="button" class="sound-btn" id="soundToggle">🔊 音效開</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: UNIT HOME MENU -->
+  <div id="menuView">
+    <div class="menu-intro">
+      👋 歡迎來到五年級「面積」單元！請選擇一個關卡開始練習（支援平板觸控與步驟引導）：
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+
+  <!-- VIEW 2: PRACTICE STAGE -->
+  <div id="practiceView" class="practice-view">
+    <div class="topic-banner">
+      <h2 id="topicTitle">關卡標題</h2>
+      <span class="q-counter" id="qCounter">第 1 題</span>
+    </div>
+
+    <div class="problem-box" id="problemText">題目敘述</div>
+
+    <div class="visual-card">
+      <div class="svg-wrapper" id="svgContainer"></div>
+      <div class="visual-controls" id="visualControls"></div>
+    </div>
+
+    <div class="steps-container" id="stepsContainer"></div>
+
+    <div class="hint-box" id="hintBox"></div>
+
+    <div class="next-area" id="nextArea">
+      <button type="button" class="next-btn" id="nextBtn">🎉 挑戰下一題（變換數字） ➔</button>
+      <button type="button" class="back-menu-btn" id="backMenuBtn2">🏠 換其他題型</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5-Streak Trophy Modal -->
+<div class="modal-overlay" id="trophyModal">
+  <div class="modal-card">
+    <span class="trophy-icon">🏆</span>
+    <h2>獲得面積小博士獎盃！</h2>
+    <p>太厲害了！你已經連續答對 5 題！<br>繼續挑戰不同圖形，把所有關卡都收集星星吧！</p>
+    <button type="button" class="next-btn" id="closeModalBtn">繼續闖關 ⭐</button>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // Global State & Audio
+  // ==========================================
+  let stars = 0;
+  let streak = 0;
+  let soundEnabled = true;
+  let currentTopicId = null;
+  let topicQuestionCount = {};
+  let topicSolvedCount = {};
+  let currentProblem = null;
+  let activeStepIndex = 0;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function playTone(freqs, durations, type = "sine") {
+    if (!soundEnabled) return;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    let now = audioCtx.currentTime;
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durations[idx]);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + durations[idx]);
+      now += durations[idx] * 0.85;
+    });
+  }
+
+  function playStepSuccess() { playTone([523.25, 659.25], [0.11, 0.18], "triangle"); }
+  function playCheer() { playTone([523.25, 659.25, 783.99, 1046.5], [0.1, 0.1, 0.1, 0.35], "triangle"); }
+  function playWrong() { playTone([250, 200], [0.15, 0.24], "sawtooth"); }
+
+  // Helper: random int [min, max]
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // ==========================================
+  // 6 Curriculum Topics for Grade 5 Unit 9 (Area)
+  // ==========================================
+  const TOPICS = [
+    {
+      id: "para_area",
+      tag: "9-1 基礎計算",
+      tagClass: "tag-blue",
+      title: "平行四邊形面積",
+      desc: "分辨真正的「底」與垂直的「高」，避開斜邊干擾，算出面積。",
+      hasDemo: true,
+      demoText: "✂️ 剪下左邊三角形拼到右邊看看！",
+      generate(qNum) {
+        const base = qNum === 1 ? 12 : randInt(6, 18);
+        const height = qNum === 1 ? 8 : randInt(5, 16);
+        const slant = height + randInt(2, 5);
+        const area = base * height;
+        return {
+          prompt: `下圖平行四邊形的底是 <span class="highlight-num">${base}</span> 公分、高是 <span class="highlight-num">${height}</span> 公分（斜邊 ${slant} 公分），面積是多少平方公分？`,
+          renderSvg(demoActive) {
+            return `
+              <svg viewBox="0 0 540 220">
+                ${demoActive ? `
+                  <rect x="140" y="50" width="240" height="120" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="4" rx="4" />
+                  <text x="260" y="115" text-anchor="middle" font-size="20" font-weight="900" fill="#1864AB">變成長方形：長 ${base} × 寬 ${height}</text>
+                ` : `
+                  <polygon id="svgShape" points="140,50 380,50 320,170 80,170" fill="#E7F5FF" stroke="#1C7ED6" stroke-width="4" stroke-linejoin="round" />
+                  <polygon points="140,50 140,170 80,170" fill="#A5D8FF" opacity="0.6" />
+                `}
+                <!-- Base -->
+                <line id="svgBase" x1="80" y1="170" x2="320" y2="170" stroke="#1C7ED6" stroke-width="4" />
+                <text id="svgBaseTxt" x="200" y="202" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">底：${base} 公分</text>
+                <!-- Height -->
+                <line id="svgHeight" x1="140" y1="50" x2="140" y2="170" stroke="#E03131" stroke-width="4" stroke-dasharray="6,4" />
+                <polyline points="140,156 154,156 154,170" fill="none" stroke="#E03131" stroke-width="2.5" />
+                <text id="svgHeightTxt" x="150" y="115" text-anchor="start" font-size="20" font-weight="900" fill="#E03131">高：${height} 公分</text>
+                <!-- Slant distractor -->
+                <line id="svgSlant" x1="380" y1="50" x2="320" y2="170" stroke="#868E96" stroke-width="3" />
+                <text id="svgSlantTxt" x="362" y="115" text-anchor="start" font-size="18" font-weight="700" fill="#868E96">斜邊：${slant} 公分</text>
+              </svg>
+            `;
+          },
+          steps: [
+            {
+              title: "套用公式「底 × 高」計算面積（注意：不能乘斜邊喔！）",
+              left: `${base} × ${height} ＝`,
+              unit: "平方公分",
+              answer: area,
+              onWrong() {
+                document.getElementById("svgBase")?.classList.add("hl-stroke");
+                document.getElementById("svgBaseTxt")?.classList.add("hl-text");
+                document.getElementById("svgHeight")?.classList.add("hl-stroke");
+                document.getElementById("svgHeightTxt")?.classList.add("hl-text");
+                return `🔍 請看圖上閃爍的<strong>底（${base} 公分）</strong>和垂直的<strong>高（${height} 公分）</strong>！斜邊 ${slant} 公分不是高，算式是 <strong>${base} × ${height}</strong> 喔！`;
+              }
+            }
+          ]
+        };
+      }
+    },
+    {
+      id: "tri_area",
+      tag: "9-2 基礎計算",
+      tagClass: "tag-teal",
+      title: "三角形面積",
+      desc: "找出三角形對應的底和高，記得「底 × 高」後一定要除以 2。",
+      hasDemo: true,
+      demoText: "✨ 複製一個倒立三角形拼成平行四邊形！",
+      generate(qNum) {
+        let base, height;
+        if (qNum === 1) {
+          base = 14; height = 9;
+        } else {
+          do {
+            base = randInt(6, 18);
+            height = randInt(5, 18);
+          } while ((base * height) % 2 !== 0);
+        }
+        const doubleArea = base * height;
+        const area = doubleArea / 2;
+        return {
+          prompt: `下圖三角形的底是 <span class="highlight-num">${base}</span> 公分、高是 <span class="highlight-num">${height}</span> 公分，面積是多少平方公分？`,
+          renderSvg(demoActive) {
+            return `
+              <svg viewBox="0 0 540 220">
+                <polygon id="svgTri" points="210,48 370,172 130,172" fill="#E6FCF5" stroke="#099268" stroke-width="4" stroke-linejoin="round" />
+                ${demoActive ? `
+                  <polygon points="210,48 450,48 370,172" fill="#C3FAE8" stroke="#099268" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="330" y="95" text-anchor="middle" font-size="18" font-weight="800" fill="#087F5B">拼成平行四邊形（2倍面積）</text>
+                ` : ""}
+                <line id="svgBase" x1="130" y1="172" x2="370" y2="172" stroke="#099268" stroke-width="4" />
+                <text id="svgBaseTxt" x="250" y="204" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">底：${base} 公分</text>
+                <line id="svgHeight" x1="210" y1="48" x2="210" y2="172" stroke="#E03131" stroke-width="4" stroke-dasharray="6,4" />
+                <polyline points="210,158 224,158 224,172" fill="none" stroke="#E03131" stroke-width="2.5" />
+                <text id="svgHeightTxt" x="220" y="122" text-anchor="start" font-size="20" font-weight="900" fill="#E03131">高：${height} 公分</text>
+              </svg>
+            `;
+          },
+          steps: [
+            {
+              title: "先算兩個三角形拼成的平行四邊形面積：底 × 高",
+              left: `${base} × ${height} ＝`,
+              unit: "平方公分",
+              answer: doubleArea,
+              onWrong() {
+                document.getElementById("svgBase")?.classList.add("hl-stroke");
+                document.getElementById("svgBaseTxt")?.classList.add("hl-text");
+                document.getElementById("svgHeight")?.classList.add("hl-stroke");
+                document.getElementById("svgHeightTxt")?.classList.add("hl-text");
+                return `🔍 先把閃爍的<strong>底（${base}）</strong>乘以<strong>高（${height}）</strong>，算出 <strong>${base} × ${height}</strong> 是多少！`;
+              }
+            },
+            {
+              title: "三角形只有一半大，所以要再「÷ 2」：",
+              left: `${doubleArea} ÷ 2 ＝`,
+              unit: "平方公分",
+              answer: area,
+              onWrong() {
+                document.getElementById("svgTri")?.classList.add("hl-shape");
+                return `🔍 一個三角形是平行四邊形的一半，記得把剛剛算出的 <strong>${doubleArea}</strong> 除以 2 喔！`;
+              }
+            }
+          ]
+        };
+      }
+    },
+    {
+      id: "trap_area",
+      tag: "9-3 基礎計算",
+      tagClass: "tag-orange",
+      title: "梯形面積計算",
+      desc: "三步驟拆解「（上底＋下底）× 高 ÷ 2」，再也不會忘記除以 2。",
+      hasDemo: true,
+      demoText: "✨ 複製梯形拼成平行四邊形！",
+      generate(qNum) {
+        let top, bottom, height;
+        if (qNum === 1) {
+          top = 8; bottom = 14; height = 10;
+        } else {
+          do {
+            top = randInt(4, 14);
+            bottom = top + randInt(2, 6);
+            height = randInt(4, 16);
+          } while (((top + bottom) * height) % 2 !== 0);
+        }
+        const sumBase = top + bottom;
+        const doubleArea = sumBase * height;
+        const area = doubleArea / 2;
+        return {
+          prompt: `下圖梯形的上底是 <span class="highlight-num">${top}</span> 公分、下底是 <span class="highlight-num">${bottom}</span> 公分、高是 <span class="highlight-num">${height}</span> 公分，面積是多少平方公分？`,
+          renderSvg(demoActive) {
+            return `
+              <svg viewBox="0 0 560 220">
+                <polygon id="svgTrap" points="160,52 320,52 360,172 110,172" fill="#FFF3BF" stroke="#F08C00" stroke-width="4" stroke-linejoin="round" />
+                ${demoActive ? `
+                  <polygon points="320,52 570,52 520,172 360,172" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="445" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">拼成大平行四邊形</text>
+                ` : ""}
+                <line id="svgTop" x1="160" y1="52" x2="320" y2="52" stroke="#F08C00" stroke-width="4" />
+                <text id="svgTopTxt" x="240" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">上底：${top} 公分</text>
+                <line id="svgBottom" x1="110" y1="172" x2="360" y2="172" stroke="#F08C00" stroke-width="4" />
+                <text id="svgBottomTxt" x="235" y="204" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">下底：${bottom} 公分</text>
+                <line id="svgHeight" x1="160" y1="52" x2="160" y2="172" stroke="#E03131" stroke-width="4" stroke-dasharray="6,4" />
+                <polyline points="160,158 174,158 174,172" fill="none" stroke="#E03131" stroke-width="2.5" />
+                <text id="svgHeightTxt" x="170" y="120" text-anchor="start" font-size="20" font-weight="900" fill="#E03131">高：${height} 公分</text>
+              </svg>
+            `;
+          },
+          steps: [
+            {
+              title: "先算「上底 ＋ 下底」的總長度：",
+              left: `${top} ＋ ${bottom} ＝`,
+              unit: "公分",
+              answer: sumBase,
+              onWrong() {
+                document.getElementById("svgTop")?.classList.add("hl-stroke");
+                document.getElementById("svgTopTxt")?.classList.add("hl-text");
+                document.getElementById("svgBottom")?.classList.add("hl-stroke");
+                document.getElementById("svgBottomTxt")?.classList.add("hl-text");
+                return `🔍 請看圖上閃爍的<strong>上底（${top}）</strong>和<strong>下底（${bottom}）</strong>，把它們加起來：<strong>${top} ＋ ${bottom}</strong>！`;
+              }
+            },
+            {
+              title: "再乘以「高」（算出兩個梯形合起來的面積）：",
+              left: `${sumBase} × ${height} ＝`,
+              unit: "平方公分",
+              answer: doubleArea,
+              onWrong() {
+                document.getElementById("svgHeight")?.classList.add("hl-stroke");
+                document.getElementById("svgHeightTxt")?.classList.add("hl-text");
+                return `🔍 用剛剛算出的底邊和 <strong>${height}</strong> 乘以閃爍的<strong>高（${height}）</strong>：<strong>${sumBase} × ${height}</strong>！`;
+              }
+            },
+            {
+              title: "最後「÷ 2」算出一個梯形的面積：",
+              left: `${doubleArea} ÷ 2 ＝`,
+              unit: "平方公分",
+              answer: area,
+              onWrong() {
+                document.getElementById("svgTrap")?.classList.add("hl-shape");
+                return `🔍 別忘了梯形公式最後要除以 2！請計算 <strong>${doubleArea} ÷ 2</strong>。`;
+              }
+            }
+          ]
+        };
+      }
+    },
+    {
+      id: "trap_height",
+      tag: "9-4 逆推公式（課本原題）",
+      tagClass: "tag-red",
+      title: "已知面積反推「高」（梯形／三角形）",
+      desc: "保留第 1 題課本原題（20、15、面積 140），第 2 題起為 20 以內變換題。",
+      hasDemo: true,
+      demoText: "✨ 複製梯形拼成平行四邊形看看！",
+      generate(qNum) {
+        let top, bottom, height, area;
+        if (qNum === 1) {
+          top = 20; bottom = 15; height = 8; area = 140;
+        } else {
+          do {
+            top = randInt(3, 15);
+            bottom = top + randInt(1, 20 - top);
+            height = randInt(4, 20);
+            area = ((top + bottom) * height) / 2;
+          } while (!Number.isInteger(area) || (top === 20 && bottom === 15 && height === 8));
+        }
+        const totalArea = area * 2;
+        const totalBase = top + bottom;
+        return {
+          prompt: `${qNum === 1 ? "【課本原題】" : ""}右圖梯形的面積是 <span class="highlight-num">${area}</span> 平方公分，它的高是多少公分？`,
+          renderSvg(demoActive) {
+            return `
+              <svg viewBox="0 0 560 225">
+                <polygon id="svgTrap" points="160,55 360,55 360,175 100,175" fill="#FFF3BF" stroke="#F08C00" stroke-width="4" stroke-linejoin="round" />
+                ${demoActive ? `
+                  <polygon points="360,55 560,55 500,175 360,175" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="4" stroke-dasharray="7,5" />
+                  <text x="460" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">下底 ${bottom}</text>
+                  <text x="430" y="205" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">上底 ${top}</text>
+                  <text x="445" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#1864AB">一樣大</text>
+                ` : ""}
+                <line id="svgTop" x1="160" y1="55" x2="360" y2="55" stroke="#F08C00" stroke-width="4" />
+                <text id="svgTopTxt" x="260" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">上底：${top} 公分</text>
+                <line id="svgBottom" x1="100" y1="175" x2="360" y2="175" stroke="#F08C00" stroke-width="4" />
+                <text id="svgBottomTxt" x="230" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2D42">下底：${bottom} 公分</text>
+                <line id="svgHeight" x1="360" y1="55" x2="360" y2="175" stroke="#E03131" stroke-width="4" stroke-dasharray="6,4" />
+                <polyline points="346,175 346,161 360,161" fill="none" stroke="#E03131" stroke-width="2.5" />
+                <text id="svgHeightTxt" x="374" y="122" text-anchor="start" font-size="20" font-weight="900" fill="#E03131">高 = ? 公分</text>
+                <text id="svgAreaTxt" x="245" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#D9480F">面積 ${area}</text>
+              </svg>
+            `;
+          },
+          steps: [
+            {
+              title: "先算兩個一樣大的梯形總面積：面積 × 2",
+              left: `${area} × 2 ＝`,
+              unit: "平方公分",
+              answer: totalArea,
+              onWrong() {
+                document.getElementById("svgTrap")?.classList.add("hl-shape");
+                document.getElementById("svgAreaTxt")?.classList.add("hl-text");
+                return `🔍 請看圖上閃爍的<strong>梯形面積（${area}）</strong>，兩個梯形拼起來面積要乘以 2：<strong>${area} × 2</strong> 是多少？`;
+              }
+            },
+            {
+              title: "再算拼成平行四邊形的底邊總長：上底 ＋ 下底",
+              left: `${top} ＋ ${bottom} ＝`,
+              unit: "公分",
+              answer: totalBase,
+              onWrong() {
+                document.getElementById("svgTop")?.classList.add("hl-stroke");
+                document.getElementById("svgTopTxt")?.classList.add("hl-text");
+                document.getElementById("svgBottom")?.classList.add("hl-stroke");
+                document.getElementById("svgBottomTxt")?.classList.add("hl-text");
+                return `🔍 請看圖上閃爍的<strong>上底（${top}）</strong>與<strong>下底（${bottom}）</strong>，合起來是多少公分？`;
+              }
+            },
+            {
+              title: "最後用「總面積 ÷ 底邊總長」算出高是多少：",
+              left: `${totalArea} ÷ ${totalBase} ＝`,
+              unit: "公分",
+              answer: height,
+              onWrong() {
+                document.getElementById("svgHeight")?.classList.add("hl-stroke");
+                document.getElementById("svgHeightTxt")?.classList.add("hl-text");
+                return `🔍 用步驟 1 的總面積 <strong>${totalArea}</strong> 除以步驟 2 的底邊總長 <strong>${totalBase}</strong>，就能算出紅色虛線的高囉！`;
+              }
+            }
+          ]
+        };
+      }
+    },
+    {
+      id: "composite_area",
+      tag: "9-5 應用挑戰",
+      tagClass: "tag-purple",
+      title: "複合圖形面積（割補法）",
+      desc: "把 L 形或組合圖形切成兩個長方形，分別算出面積再相加。",
+      hasDemo: true,
+      demoText: "✂️ 畫出輔助線切成上下兩個長方形！",
+      generate(qNum) {
+        const w1 = qNum === 1 ? 6 : randInt(4, 10);
+        const h1 = qNum === 1 ? 5 : randInt(4, 9);
+        const w2 = qNum === 1 ? 14 : w1 + randInt(4, 8);
+        const h2 = qNum === 1 ? 6 : randInt(4, 9);
+        const topArea = w1 * h1;
+        const botArea = w2 * h2;
+        const total = topArea + botArea;
+        return {
+          prompt: `計算下圖 L 形複合圖形的總面積是多少平方公分？`,
+          renderSvg(demoActive) {
+            return `
+              <svg viewBox="0 0 540 230">
+                <polygon id="svgComp" points="140,35 260,35 260,115 410,115 410,195 140,195" fill="#F3F0FF" stroke="#7950F2" stroke-width="4" stroke-linejoin="round" />
+                ${demoActive ? `
+                  <line x1="140" y1="115" x2="260" y2="115" stroke="#E03131" stroke-width="4" stroke-dasharray="7,5" />
+                  <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="900" fill="#5F3DC4">上方長方形</text>
+                  <text x="275" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="#5F3DC4">下方大長方形</text>
+                ` : ""}
+                <line id="svgW1" x1="140" y1="35" x2="260" y2="35" stroke="#7950F2" stroke-width="4" />
+                <text id="svgW1Txt" x="200" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="#2B2D42">${w1} cm</text>
+
+                <line id="svgH1" x1="260" y1="35" x2="260" y2="115" stroke="#7950F2" stroke-width="4" />
+                <text id="svgH1Txt" x="272" y="80" text-anchor="start" font-size="19" font-weight="800" fill="#2B2D42">${h1} cm</text>
+
+                <line id="svgW2" x1="140" y1="195" x2="410" y2="195" stroke="#7950F2" stroke-width="4" />
+                <text id="svgW2Txt" x="275" y="220" text-anchor="middle" font-size="19" font-weight="800" fill="#2B2D42">${w2} cm</text>
+
+                <line id="svgH2" x1="410" y1="115" x2="410" y2="195" stroke="#7950F2" stroke-width="4" />
+                <text id="svgH2Txt" x="422" y="160" text-anchor="start" font-size="19" font-weight="800" fill="#2B2D42">${h2} cm</text>
+              </svg>
+            `;
+          },
+          steps: [
+            {
+              title: "先算「上方小長方形」的面積（寬 × 高）：",
+              left: `${w1} × ${h1} ＝`,
+              unit: "平方公分",
+              answer: topArea,
+              onWrong() {
+                document.getElementById("svgW1")?.classList.add("hl-stroke");
+                document.getElementById("svgW1Txt")?.classList.add("hl-text");
+                document.getElementById("svgH1")?.classList.add("hl-stroke");
+                document.getElementById("svgH1Txt")?.classList.add("hl-text");
+                return `🔍 請看上方閃爍的兩條邊：<strong>${w1} cm</strong> 和 <strong>${h1} cm</strong>，相乘就是上方長方形面積！`;
+              }
+            },
+            {
+              title: "再算「下方大長方形」的面積（長 × 寬）：",
+              left: `${w2} × ${h2} ＝`,
+              unit: "平方公分",
+              answer: botArea,
+              onWrong() {
+                document.getElementById("svgW2")?.classList.add("hl-stroke");
+                document.getElementById("svgW2Txt")?.classList.add("hl-text");
+                document.getElementById("svgH2")?.classList.add("hl-stroke");
+                document.getElementById("svgH2Txt")?.classList.add("hl-text");
+                return `🔍 請看下方閃爍的兩條邊：<strong>${w2} cm</strong> 和 <strong>${h2} cm</strong>，相乘就是下方大長方形面積！`;
+              }
+            },
+            {
+              title: "最後把兩塊長方形的面積加起來：",
+              left: `${topArea} ＋ ${botArea} ＝`,
+              unit: "平方公分",
+              answer: total,
+              onWrong() {
+                document.getElementById("svgComp")?.classList.add("hl-shape");
+                return `🔍 把步驟 1 算出的 <strong>${topArea}</strong> 加上步驟 2 算出的 <strong>${botArea}</strong> 即可！`;
+              }
+            }
+          ]
+        };
+      }
+    }
+  ];
+
+  // ==========================================
+  // DOM References
+  // ==========================================
+  const menuView = document.getElementById("menuView");
+  const menuGrid = document.getElementById("menuGrid");
+  const practiceView = document.getElementById("practiceView");
+  const homeBtn = document.getElementById("homeBtn");
+  const starCount = document.getElementById("starCount");
+  const streakCount = document.getElementById("streakCount");
+  const soundToggle = document.getElementById("soundToggle");
+
+  const topicTitle = document.getElementById("topicTitle");
+  const qCounter = document.getElementById("qCounter");
+  const problemText = document.getElementById("problemText");
+  const svgContainer = document.getElementById("svgContainer");
+  const visualControls = document.getElementById("visualControls");
+  const stepsContainer = document.getElementById("stepsContainer");
+  const hintBox = document.getElementById("hintBox");
+  const nextArea = document.getElementById("nextArea");
+  const nextBtn = document.getElementById("nextBtn");
+  const backMenuBtn2 = document.getElementById("backMenuBtn2");
+
+  const trophyModal = document.getElementById("trophyModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  // ==========================================
+  // Render Unit Menu
+  // ==========================================
+  function renderMenu() {
+    menuGrid.innerHTML = "";
+    TOPICS.forEach((t) => {
+      const solved = topicSolvedCount[t.id] || 0;
+      const card = document.createElement("div");
+      card.className = "topic-card";
+      card.innerHTML = `
+        <div>
+          <span class="topic-tag ${t.tagClass}">${t.tag}</span>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </div>
+        <div class="topic-footer">
+          <span class="cleared-badge">${solved > 0 ? `⭐ 已完成 ${solved} 題` : "尚未挑戰"}</span>
+          <span class="start-label">開始練習 ➔</span>
+        </div>
+      `;
+      card.addEventListener("click", () => openTopic(t.id));
+      menuGrid.appendChild(card);
+    });
+  }
+
+  function showMenu() {
+    practiceView.classList.remove("active");
+    menuView.style.display = "block";
+    homeBtn.classList.remove("show");
+    renderMenu();
+  }
+
+  // ==========================================
+  // Open Topic & Render Problem
+  // ==========================================
+  function openTopic(topicId) {
+    currentTopicId = topicId;
+    if (!topicQuestionCount[topicId]) topicQuestionCount[topicId] = 0;
+    topicQuestionCount[topicId] += 1;
+
+    menuView.style.display = "none";
+    practiceView.classList.add("active");
+    homeBtn.classList.add("show");
+
+    loadProblem();
+  }
+
+  function loadProblem() {
+    const topic = TOPICS.find((t) => t.id === currentTopicId);
+    const qNum = topicQuestionCount[currentTopicId];
+    currentProblem = topic.generate(qNum);
+    activeStepIndex = 0;
+
+    topicTitle.textContent = `${topic.tag}｜${topic.title}`;
+    qCounter.textContent = `第 ${qNum} 題`;
+    problemText.innerHTML = currentProblem.prompt;
+
+    // Visual SVG & Demo button
+    let demoActive = false;
+    svgContainer.innerHTML = currentProblem.renderSvg(demoActive);
+    visualControls.innerHTML = "";
+
+    if (topic.hasDemo) {
+      const demoBtn = document.createElement("button");
+      demoBtn.type = "button";
+      demoBtn.className = "demo-btn";
+      demoBtn.textContent = topic.demoText;
+      demoBtn.addEventListener("click", () => {
+        demoActive = !demoActive;
+        svgContainer.innerHTML = currentProblem.renderSvg(demoActive);
+        demoBtn.classList.toggle("active", demoActive);
+        demoBtn.textContent = demoActive ? "🔙 恢復原本圖形" : topic.demoText;
+      });
+      visualControls.appendChild(demoBtn);
+    }
+
+    // Hide Hint & Next
+    hintBox.className = "hint-box";
+    hintBox.innerHTML = "";
+    nextArea.classList.remove("show");
+
+    // Build Steps
+    stepsContainer.innerHTML = "";
+    currentProblem.steps.forEach((step, idx) => {
+      const card = document.createElement("div");
+      card.className = `step-card ${idx === 0 ? "active" : "locked"}`;
+      card.id = `stepCard_${idx}`;
+      card.innerHTML = `
+        <div class="step-header">
+          <span class="step-num">步驟 ${idx + 1}</span>
+          <span class="step-title">${step.title}</span>
+        </div>
+        <div class="equation-row">
+          <span>${step.left}</span>
+          <input type="number" inputmode="numeric" class="ans-input" id="stepInput_${idx}" placeholder="?" />
+          <span>${step.unit}</span>
+          <button type="button" class="check-btn" id="stepBtn_${idx}">檢查答案</button>
+          <span class="status-tag">✅ 答對了！</span>
+        </div>
+      `;
+      stepsContainer.appendChild(card);
+
+      const inp = card.querySelector(`#stepInput_${idx}`);
+      const btn = card.querySelector(`#stepBtn_${idx}`);
+
+      btn.addEventListener("click", () => verifyStep(idx));
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyStep(idx);
+      });
+    });
+
+    setTimeout(() => {
+      document.getElementById("stepInput_0")?.focus();
+    }, 50);
+  }
+
+  function clearSvgHighlights() {
+    svgContainer.querySelectorAll(".hl-stroke, .hl-text, .hl-shape").forEach((el) => {
+      el.classList.remove("hl-stroke", "hl-text", "hl-shape");
+    });
+  }
+
+  function verifyStep(idx) {
+    clearSvgHighlights();
+    const step = currentProblem.steps[idx];
+    const card = document.getElementById(`stepCard_${idx}`);
+    const inp = document.getElementById(`stepInput_${idx}`);
+    const raw = inp.value.trim();
+    const val = Number(raw);
+
+    if (!raw || isNaN(val)) {
+      hintBox.className = "hint-box error";
+      hintBox.innerHTML = "💡 請先輸入數字再按檢查喔！";
+      inp.focus();
+      return;
+    }
+
+    if (val === step.answer) {
+      inp.disabled = true;
+      card.classList.remove("active");
+      card.classList.add("done");
+      hintBox.className = "hint-box";
+      hintBox.innerHTML = "";
+
+      if (idx + 1 < currentProblem.steps.length) {
+        playStepSuccess();
+        const nextCard = document.getElementById(`stepCard_${idx + 1}`);
+        nextCard.classList.remove("locked");
+        nextCard.classList.add("active");
+        document.getElementById(`stepInput_${idx + 1}`)?.focus();
+      } else {
+        // Problem Completed!
+        playCheer();
+        stars += 1;
+        streak += 1;
+        topicSolvedCount[currentTopicId] = (topicSolvedCount[currentTopicId] || 0) + 1;
+
+        starCount.textContent = stars;
+        streakCount.textContent = streak;
+
+        hintBox.className = "hint-box success";
+        hintBox.innerHTML = `🌟 太棒了！你成功解出這題，獲得一顆星星 ⭐！`;
+        nextArea.classList.add("show");
+
+        if (streak > 0 && streak % 5 === 0) {
+          setTimeout(() => trophyModal.classList.add("show"), 400);
+        }
+      }
+    } else {
+      playWrong();
+      streak = 0;
+      streakCount.textContent = streak;
+      const msg = step.onWrong();
+      hintBox.className = "hint-box error";
+      hintBox.innerHTML = msg;
+      inp.select();
+    }
+  }
+
+  // ==========================================
+  // Navigation & Global Events
+  // ==========================================
+  homeBtn.addEventListener("click", showMenu);
+  backMenuBtn2.addEventListener("click", showMenu);
+
+  nextBtn.addEventListener("click", () => {
+    topicQuestionCount[currentTopicId] += 1;
+    loadProblem();
+  });
+
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
+  });
+
+  closeModalBtn.addEventListener("click", () => {
+    trophyModal.classList.remove("show");
+  });
+
+  // Init
+  renderMenu();
+</script>
+</body>
+</html>
